@@ -206,18 +206,6 @@ button{ font-family:inherit; cursor:pointer; }
 .btn-sm{ padding:11px 22px; font-size:.68rem; }
 .btn-block{ width:100%; justify-content:center; }
 
-/* ---------- Announcement bar ---------- */
-.announce{
-  background:var(--navy-deep);
-  color:var(--gold-light);
-  text-align:center;
-  font-size:.74rem;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  padding:9px 16px;
-}
-.announce strong{ color:var(--white); font-weight:500; }
-
 /* ---------- Header ---------- */
 .site-header{
   position:sticky; top:0; z-index:200;
@@ -336,7 +324,7 @@ button{ font-family:inherit; cursor:pointer; }
   text-align:center;
   padding:120px 28px 90px;
 }
-.hero-crest{ width:150px; margin:0 auto 22px; opacity:.96; }
+.hero-crest{ width:210px; margin:0 auto 22px; opacity:.96; }
 .hero-inner .eyebrow{ justify-content:center; color:var(--gold-light); }
 .hero-inner .eyebrow::before{ display:none; }
 .hero-title{
@@ -639,7 +627,7 @@ button{ font-family:inherit; cursor:pointer; }
   display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:50px;
   padding-bottom:60px; border-bottom:1px solid rgba(255,255,255,.1);
 }
-.footer-brand img{ height:50px; margin-bottom:18px; }
+.footer-brand img{ height:130px; margin-bottom:18px; }
 .footer-brand p{ color:rgba(255,255,255,.55); font-size:.88rem; max-width:280px; }
 .footer-social{ display:flex; gap:14px; margin-top:20px; }
 .footer-social a{
@@ -751,7 +739,7 @@ button{ font-family:inherit; cursor:pointer; }
 /* Dining banner photo */
 .dine-photo{
   position:relative; aspect-ratio:21/8; margin-bottom:34px;
-  background:url('../images/dining-hall.jpg') center 60%/cover no-repeat, var(--navy);
+  background:url('../images/tarang-interior.jpg') center top/cover no-repeat, var(--navy);
   border:1px solid var(--line);
 }
 .dine-photo span{
@@ -762,3 +750,39 @@ button{ font-family:inherit; cursor:pointer; }
 .dine-floor{ display:block; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-dark); font-weight:700; margin:-4px 0 14px; }
 /* Gallery: 9 tiles = 1 large + 8 small */
 .gallery-grid .g-item:nth-child(6){ grid-column:auto; }
+
+/* ---------- Inner page banner ---------- */
+.page-hero{
+  position:relative; margin-top:-128px; padding:210px 0 90px;
+  background:var(--navy) center/cover no-repeat; text-align:center;
+}
+.page-hero::before{ content:""; position:absolute; inset:0; background:linear-gradient(160deg, rgba(25,30,42,.88), rgba(25,30,42,.66)); }
+.page-hero .container{ position:relative; }
+.page-hero h1{ color:var(--white); font-size:clamp(2.3rem,5vw,3.6rem); }
+.page-hero p{ color:rgba(255,255,255,.82); margin:0 auto; max-width:560px; }
+
+/* ---------- Booking button, left side of every page ---------- */
+.book-float{
+  position:fixed; left:0; top:50%; z-index:300;
+  transform:translateY(-50%) rotate(180deg); writing-mode:vertical-rl;
+  display:flex; align-items:center; gap:12px; padding:24px 13px;
+  background:var(--gold); color:var(--navy-deep);
+  font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.5); transition:background .3s;
+}
+.book-float:hover{ background:var(--gold-light); }
+.book-float:focus-visible{ outline:2px solid var(--navy); outline-offset:3px; }
+.book-float svg{ width:18px; height:18px; transform:rotate(180deg); }
+/* No free margin beside the content: sit bottom-left instead */
+@media (max-width:1320px){
+  .book-float{
+    left:20px; top:auto; bottom:28px; transform:none; writing-mode:horizontal-tb;
+    padding:14px 22px; border-radius:var(--radius);
+  }
+  .book-float svg{ transform:none; }
+}
+
+/* ---------- Logo + phone menu on small screens ---------- */
+.mobile-nav .btn{ display:flex; justify-content:center; color:var(--navy-deep); font-size:.9rem; font-family:var(--font-body); }
+@media (max-width:880px){ .nav-wrap{ padding:18px 20px; } }
+@media (max-width:560px){ .brand-text{ display:none; } .brand img{ height:80px; } }   /* the logo already carries the name */

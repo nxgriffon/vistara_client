@@ -1,5 +1,17 @@
 // Hotel Vistara White Palace — main.js
+// Paste the booking page address between the quotes. It applies to every page.
+// While empty, the Book Now buttons open the Contact page.
+var BOOKING_URL = 'https://booking.tpms24x7.com/home?Token=book_446e22b9-b591-420f-9afa-1fa14e78d218';
+
 document.addEventListener('DOMContentLoaded', function () {
+
+  if (BOOKING_URL) {
+    document.querySelectorAll('[data-book]').forEach(function (a) {
+      a.href = BOOKING_URL;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  }
 
   // Sticky header shadow on scroll
   var header = document.getElementById('siteHeader');
@@ -74,12 +86,13 @@ document.addEventListener('DOMContentLoaded', function () {
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Enquiry bar (quick availability) — front-end placeholder, no live booking engine yet
+  // Enquiry bar (quick availability) — opens the booking page; the chosen dates are not passed on
   var enquiryBar = document.getElementById('enquiryBar');
   if (enquiryBar) {
     enquiryBar.addEventListener('submit', function (e) {
       e.preventDefault();
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      if (BOOKING_URL) window.open(BOOKING_URL, '_blank', 'noopener');
+      else document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     });
   }
 
